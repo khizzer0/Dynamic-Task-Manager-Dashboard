@@ -1,0 +1,59 @@
+:root{
+  --bg: #f8f9fa;
+  --card-bg: #ffffff;
+  --text: #a04040;
+  --muted: #6c757d;
+  --accent: #0d6efd;
+  --success: #198754;
+  --danger: #dc3545;
+}
+
+[data-theme="dark"] {
+  --bg: #0b0d10;
+  --card-bg: #0f1720;
+  --text: #9cbee5;
+  --muted: #9aa7b2;
+  --accent: #60a5fa;
+}
+
+body {
+  background: linear-gradient(180deg, var(--bg), rgba(168, 78, 78, 0.02));
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+/* Card animations */
+.task-card {
+  transition: transform 2220ms ease, opacity 2220ms ease;
+  transform-origin: top center;
+  background: var(--card-bg);
+  border-radius: .5rem;
+}
+.task-card.enter { transform: translateY(-6px) scale(.995); opacity: 0; }
+.task-card.showing { transform: translateY(0); opacity: 1; }
+.task-card.removing { transform: translateY(-12px) scale(.98); opacity: 0; transition-duration: 300ms; }
+
+.card:hover {
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  transform: translateY(-3px);
+}
+
+/* Completed state */
+.completed { border-left: 6px solid var(--success) !important; opacity: 0.88; text-decoration: line-through; }
+
+/* small utilities */
+.muted { color: var(--muted); }
+.due-soon { color: var(--danger); font-weight: 600; }
+
+/* responsive tweaks */
+@media (max-width: 576px) {
+  .form-inline-gap .col-auto { width: 100%; }
+  .card-body h6 { font-size: 0.95rem; }
+}
+
+/* modal spacing */
+.modal .form-control { margin-bottom: .6rem; }
+
+/* buttons spacing */
+.btn-group .btn { min-width: 70px; }
